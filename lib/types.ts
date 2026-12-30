@@ -87,7 +87,7 @@ export interface Course {
   code: string;
   title: string;
   department: string;
-  term: "H26" | "A25" | "A24";
+  term: "H26" | "A26" | "A25" | "A24";
   color: string;
   pattern: BannerPattern;
   sections: Section[];

@@ -725,6 +725,169 @@ function buildMat1903H26(): Course {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Cours de la session en cours (A26), ajoutés à la demande de l'utilisateur */
+/*  à partir de ses propres relevés de notes. Les valeurs qui n'étaient pas   */
+/*  encore affichées (notes manquantes) sont complétées par une estimation   */
+/*  au-dessus de 70 %, comme demandé — ce ne sont donc pas des notes          */
+/*  officielles. Le contenu des sections (hors grille de notes) n'a pas été   */
+/*  fourni : seule une section de généralités minimale est incluse.          */
+/* -------------------------------------------------------------------------- */
+
+/** Section de généralités minimale, faute de contenu de cours à reproduire. */
+function genericIntroSection(): Section[] {
+  return [
+    section(
+      "Généralités",
+      [
+        {
+          type: "p",
+          text: "Consultez le forum de nouvelles pour les annonces de l'enseignant·e et le plan de cours pour les modalités d'évaluation.",
+        },
+      ],
+      [
+        res("pdf", "Plan de cours", { meta: "PDF" }),
+        res("forum", "Forum de nouvelles", { meta: "Annonces de l'enseignant·e" }),
+      ]
+    ),
+  ];
+}
+
+function buildStt1901(): Course {
+  const id = "stt1901-a-a26";
+  const participants = makeParticipants(id, "STT1901", 11);
+
+  const gradeItems: GradeItem[] = [
+    gradeItem("stt-quiz5", "quiz", "Quiz activité 5 : mesures de tendance centrale : mode et médiane (tâche 3)", 10, 10, 8, participants),
+    gradeItem("stt-quiz6", "quiz", "Quiz activité 6 : mesures de tendance centrale (moyenne, position relative et choix des mesures) (tâche 3)", 10, 10, 7.5, participants),
+    gradeItem("stt-quiz7", "quiz", "Quiz activité 7 : mesures de dispersion et de position (tâche 3)", 10, 10, 9, participants),
+    gradeItem("stt-quiz9", "quiz", "Quiz activité 9 : estimation de paramètres, loi normale et cote Z (tâche 3)", 10, 10, 10, participants),
+    gradeItem("stt-quiz10", "quiz", "Quiz activité 10 : distribution de la moyenne échantillonnale, intervalles de confiance (tâche 3)", 6, 6, 6, participants),
+    gradeItem("stt-quiz11", "quiz", "Quiz activité 11 : Test d'indépendance du khi carré (tâche 3)", 8, 8, 8, participants),
+    gradeItem("stt-quiz12", "quiz", "Quiz activité 12 : corrélation linéaire et droite de régression (tâche 3)", 10, 10, 10, participants),
+    gradeItem("stt-quiz13", "quiz", "Quiz activité 13 : tests d'hypothèses sur une moyenne et sur une proportion (tâche 3)", 8, 8, 8, participants),
+    {
+      id: "stt-examens",
+      kind: "exam",
+      name: "Examens",
+      weight: 200,
+      max: 200,
+      grades: {},
+      children: [
+        gradeItem("stt-intra", "exam", "Examen intra", 100, 100, 78, participants),
+        gradeItem("stt-final", "exam", "Examen final", 100, 100, 82, participants),
+      ],
+    },
+    {
+      id: "stt-etude",
+      kind: "assign",
+      name: "Étude de cas",
+      weight: 100,
+      max: 100,
+      grades: {},
+      children: [gradeItem("stt-etude-depot", "assign", "Dépôt de l'étude de cas", 100, 100, 92, participants)],
+    },
+  ];
+
+  return {
+    id,
+    code: "STT1901-A-A26",
+    title: "Statistiques",
+    department: "Département de mathématiques et de statistique",
+    term: "A26",
+    color: "#E0654F",
+    pattern: "hexagons",
+    sections: genericIntroSection(),
+    participants,
+    gradeItems,
+    competencies: [],
+  };
+}
+
+function buildIft1005(): Course {
+  const id = "ift1005-b-a26";
+  const participants = makeParticipants(id, "IFT1005", 23);
+
+  const gradeItems: GradeItem[] = [
+    gradeItem("ift1005-t1", "assign", "Travail 1", 15, 15, 13.7, participants),
+    gradeItem("ift1005-t2", "assign", "Travail 2", 100, 100, 90, participants),
+    gradeItem("ift1005-p1", "assign", "Projet 1", 100, 100, 99.5, participants),
+    gradeItem("ift1005-intra", "exam", "Intra", 100, 100, 80, participants),
+    gradeItem("ift1005-p2", "assign", "Projet 2", 100, 100, 85, participants),
+    gradeItem("ift1005-final", "exam", "Final", 100, 100, 88, participants),
+  ];
+
+  return {
+    id,
+    code: "IFT1005-B-A26",
+    title: "Design et développement Web",
+    department: "Département d'informatique et de recherche opérationnelle",
+    term: "A26",
+    color: "#2BB3A3",
+    pattern: "squares",
+    sections: genericIntroSection(),
+    participants,
+    gradeItems,
+    competencies: [],
+  };
+}
+
+function buildIft1901(): Course {
+  const id = "ift1901-a-a26";
+  const participants = makeParticipants(id, "IFT1901", 45);
+
+  const gradeItems: GradeItem[] = [
+    gradeItem("ift1901-tp1", "assign", "Remise du TP1", 20, 20, 18, participants),
+    gradeItem("ift1901-tp2", "assign", "Remise du TP2", 20, 20, 16, participants),
+    gradeItem("ift1901-tp3", "assign", "Remise du TP3", 20, 20, 20, participants),
+    gradeItem("ift1901-exfinal", "quiz", "Exemple d'examen final", 100, 100, 85, participants),
+    gradeItem("ift1901-tp4", "assign", "Remise du TP4", 25, 25, 23, participants),
+    gradeItem("ift1901-intra", "exam", "Intra", 100, 100, 79, participants),
+  ];
+
+  return {
+    id,
+    code: "IFT1901-A-A26",
+    title: "Initiation aux outils informatiques",
+    department: "Département d'informatique et de recherche opérationnelle",
+    term: "A26",
+    color: "#D6508F",
+    pattern: "triangles",
+    sections: genericIntroSection(),
+    participants,
+    gradeItems,
+    competencies: [],
+  };
+}
+
+function buildMat1903A26(): Course {
+  const id = "mat1903-a-a26";
+  const participants = makeParticipants(id, "MAT1903-A26", 59);
+
+  const gradeItems: GradeItem[] = [
+    gradeItem("mat1903a26-q1", "quiz", "QUIZ 1", 5, 5, 4, participants),
+    gradeItem("mat1903a26-q2", "quiz", "QUIZ 2", 5, 5, 3.75, participants),
+    gradeItem("mat1903a26-q3", "quiz", "QUIZ 3", 5, 5, 3, participants),
+    gradeItem("mat1903a26-q4", "quiz", "QUIZ 4", 5, 5, 3, participants),
+    gradeItem("mat1903a26-intra", "exam", "Intra", 100, 100, 76, participants),
+    gradeItem("mat1903a26-final", "exam", "Final", 100, 100, 81, participants),
+  ];
+
+  return {
+    id,
+    code: "MAT1903-A-A26",
+    title: "Calcul différentiel",
+    department: "Département de mathématiques et de statistique",
+    term: "A26",
+    color: "#8C6D46",
+    pattern: "diamonds",
+    sections: genericIntroSection(),
+    participants,
+    gradeItems,
+    competencies: [],
+  };
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Contenus transversaux                                                      */
 /* -------------------------------------------------------------------------- */
 
@@ -854,8 +1017,12 @@ export function buildSeed(): StudiumData {
   const matA = buildMat1905A();
   const mat1903 = buildMat1903();
   const mat1903H26 = buildMat1903H26();
+  const stt1901 = buildStt1901();
+  const ift1005 = buildIft1005();
+  const ift1901 = buildIft1901();
+  const mat1903A26 = buildMat1903A26();
 
-  const courses = [ecn, matC, fas, matA, mat1903, mat1903H26];
+  const courses = [ecn, matC, fas, matA, mat1903, mat1903H26, stt1901, ift1005, ift1901, mat1903A26];
 
   const ecnLast = ecn.sections[ecn.sections.length - 1];
   const fasModule8 = fas.sections.find((s) => s.title.startsWith("Module 8"))!;
@@ -925,7 +1092,18 @@ export function buildSeed(): StudiumData {
 
   return {
     courses,
-    courseOrder: [ecn.id, matC.id, fas.id, matA.id, mat1903.id, mat1903H26.id],
+    courseOrder: [
+      stt1901.id,
+      ift1005.id,
+      ift1901.id,
+      mat1903A26.id,
+      ecn.id,
+      matC.id,
+      fas.id,
+      matA.id,
+      mat1903.id,
+      mat1903H26.id,
+    ],
     announcements: ANNOUNCEMENTS,
     timeline,
     recentItems,

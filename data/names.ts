@@ -106,4 +106,8 @@ export const TEACHERS: Record<string, { first: string; last: string; label: stri
   FAS1919: { first: "Geneviève", last: "Léveillé", label: "Enseignante" },
   "MAT1905-A": { first: "Pierre-Luc", last: "Deslauriers", label: "Enseignant" },
   MAT1903: { first: "Hélène", last: "Sirois", label: "Enseignante" },
+  STT1901: { first: "Camille", last: "Fréchette", label: "Enseignante" },
+  IFT1005: { first: "Nassim", last: "Belkacemi", label: "Enseignant" },
+  IFT1901: { first: "Ariane", last: "Comtois", label: "Enseignante" },
+  "MAT1903-A26": { first: "Louis-David", last: "Pageau", label: "Enseignant" },
 };

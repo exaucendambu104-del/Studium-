@@ -5,7 +5,8 @@ import { Pencil } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/Toast";
 import { useStudium } from "@/store/useStudium";
-import { formatGrade, parseGrade } from "@/lib/format";
+import { formatGrade, formatGradeWithLetter, parseGrade } from "@/lib/format";
+import { letterGrade } from "@/lib/grades";
 import { t } from "@/lib/i18n";
 
 const HOLD_MS = 450;
@@ -118,7 +119,7 @@ export function EditableGrade({
           pressing ? "scale-95 bg-primary-light" : "hover:bg-surface"
         }`}
       >
-        {formatGrade(value)}
+        {formatGradeWithLetter(value, letterGrade(value, max))}
         <Pencil size={12} className="text-muted" aria-hidden />
       </button>
 

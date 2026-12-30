@@ -329,7 +329,7 @@ export const useStudium = create<StudiumState>()(
     }),
     {
       name: "studium-clone-v1",
-      version: 2,
+      version: 3,
       /**
        * Sans ceci, un cours ajouté à `data/seed.ts` après la première visite
        * de quelqu'un resterait invisible pour lui : la sauvegarde locale du

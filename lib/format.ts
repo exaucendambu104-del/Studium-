@@ -4,6 +4,17 @@ export function formatGrade(value: number | null | undefined): string {
   return value.toFixed(2).replace(".", ",");
 }
 
+/** Note suivie de sa lettre entre parenthèses, ex. « 10,00 (A+) ». */
+export function formatGradeWithLetter(value: number | null | undefined, letter: string | null): string {
+  const base = formatGrade(value);
+  return letter ? `${base} (${letter})` : base;
+}
+
+/** Pourcentage à deux décimales avec virgule, ex. « 39,08 % ». */
+export function formatPercent(value: number): string {
+  return `${value.toFixed(2).replace(".", ",")} %`;
+}
+
 /** Idem, mais accepte une saisie texte au clavier (« 12,5 » ou « 12.5 »). */
 export function parseGrade(input: string): number | null {
   const cleaned = input.trim().replace(",", ".");
